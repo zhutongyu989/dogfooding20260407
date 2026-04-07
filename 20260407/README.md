@@ -1,37 +1,30 @@
-# air-quality-analyzer
+你是一名 Python 后端开发工程师。
 
-基于 Pandas + Matplotlib 的空气质量数据分析小工具，用于快速分析某城市 2025 年 1–3 月的 AQI 空气质量数据。
+请使用 **FastAPI + Pandas + Matplotlib** 完成以下任务，输出完整代码。
 
-## 项目简介
+数据
+某健身房 2025 年 3 月的每日签到数据如下（CSV 格式）：
 
-这是一个简单易用的空气质量数据分析工具，通过 Python 数据科学栈对日常空气质量监测数据进行自动化处理和可视化展示。
+date,checkins
+2025-03-01,45
+2025-03-02,52
+2025-03-03,38
+2025-03-04,61
+2025-03-05,47
+2025-03-06,55
+2025-03-07,70
 
-## 主要功能
+要求
 
-- ✅ CSV 格式空气质量数据自动加载与解析
-- ✅ 日期格式自动转换为 datetime 类型
-- ✅ 按月份分组统计并计算 AQI 平均值
-- ✅ 双子图可视化报告：
-  - **折线图**：展示每日 AQI 指数变化趋势
-  - **柱状图**：统计主要污染物的出现频次
-
-## 技术栈
-
-- **Python 3.8+**
-- **Pandas**：数据清洗与统计分析
-- **Matplotlib**：数据可视化
-
-## 快速开始
-
-```bash
-git clone https://github.com/zhutongyu989/dogfooding20260407
-cd air-quality-analyzer
-
-pip install pandas matplotlib
-python air_quality_analysis.py
-```
-
-## 数据说明
-
-内置样本数据包含某城市 2025 年 1-3 月的每日空气质量监测指标：
-- 日期、AQI 指数、PM2.5、PM10、主要污染物类型
+1. 创建一个 FastAPI 应用
+2. 写一个 GET 接口 `/stats`，功能如下：
+   - 加载上述 CSV 数据（可以直接写在代码里或用 StringIO）
+   - 计算 3 月份的总签到人数和日均签到人数
+   - 使用 Matplotlib 生成一张折线图（x=日期，y=签到人数），保存为 `chart.png`
+3. 接口返回 JSON 格式：
+   ```json
+   {
+     "total_checkins": 368,
+     "avg_daily_checkins": 52.57,
+     "chart_path": "chart.png"
+   }
